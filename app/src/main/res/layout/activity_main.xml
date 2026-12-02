@@ -2,7 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0F172A"
+    android:background="#0D1117"
     android:fillViewport="true">
 
     <LinearLayout
@@ -10,167 +10,146 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:padding="18dp">
 
-        <!-- Cabeçalho -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="GAT108 • NÓ DE BORDA"
-            android:textColor="#38BDF8"
+            android:textColor="#58A6FF"
             android:textSize="12sp"
             android:textStyle="bold"
-            android:letterSpacing="0.1" />
+            android:letterSpacing="0.08" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Monitor de Vibração"
-            android:textColor="#F8FAFC"
-            android:textSize="26sp"
+            android:textColor="#F0F6FC"
+            android:textSize="25sp"
             android:textStyle="bold"
-            android:layout_marginBottom="4dp" />
+            android:layout_marginTop="2dp"
+            android:layout_marginBottom="14dp" />
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Reconciliação WLS (1g) e Detecção de Falhas em Tempo Real"
-            android:textColor="#94A3B8"
-            android:textSize="13sp"
-            android:layout_marginBottom="18dp" />
-
-        <!-- Card 1: Status da Aquisição e Contador -->
+        <!-- Cartão 1: Estado da Aquisição -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="#1E293B"
+            android:background="@drawable/card_bg"
             android:orientation="vertical"
-            android:padding="16dp"
-            android:layout_marginBottom="14dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:layout_marginBottom="8dp">
-
-                <View
-                    android:id="@+id/viewStatusDot"
-                    android:layout_width="10dp"
-                    android:layout_height="10dp"
-                    android:background="#64748B"
-                    android:layout_marginEnd="8dp" />
-
-                <TextView
-                    android:id="@+id/tvStatus"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="SERVIÇO PARADO"
-                    android:textColor="#94A3B8"
-                    android:textSize="12sp"
-                    android:textStyle="bold"
-                    android:letterSpacing="0.06" />
-            </LinearLayout>
+            android:padding="14dp"
+            android:layout_marginBottom="12dp">
 
             <TextView
-                android:id="@+id/tvSampleCount"
-                android:layout_width="wrap_content"
+                android:id="@+id/tvStatus"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="0"
-                android:textColor="#F8FAFC"
-                android:textSize="36sp"
+                android:text="■ SERVIÇO PARADO"
+                android:textColor="#8B949E"
+                android:textSize="13sp"
                 android:textStyle="bold" />
 
             <TextView
-                android:layout_width="wrap_content"
+                android:id="@+id/tvSampleCount"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Amostras adquiridas (ciclo determinístico de 50 ms / 20 Hz)"
-                android:textColor="#94A3B8"
-                android:textSize="12sp" />
+                android:text="0"
+                android:textColor="#F0F6FC"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                android:layout_marginTop="4dp" />
+
+            <TextView
+                android:id="@+id/tvCalibrationInfo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Calibração: Estática Padrão (σ = 0.15 m/s² | 3σ = 0.45 m/s²)"
+                android:textColor="#58A6FF"
+                android:textSize="12sp"
+                android:layout_marginTop="4dp" />
         </LinearLayout>
 
-        <!-- Card 2: Comparativo Visual de Reconciliação -->
+        <!-- Cartão 2: Gráfico Contínuo da Sessão -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="#1E293B"
+            android:background="@drawable/card_bg"
             android:orientation="vertical"
-            android:padding="16dp"
-            android:layout_marginBottom="14dp">
+            android:padding="14dp"
+            android:layout_marginBottom="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="HISTÓRICO CONTÍNUO DA SESSÃO (FALHAS EM VERMELHO)"
+                android:textColor="#8B949E"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
+
+            <com.example.avancada.VibrationWaveformView
+                android:id="@+id/waveformView"
+                android:layout_width="match_parent"
+                android:layout_height="150dp"
+                android:background="#090D12" />
+        </LinearLayout>
+
+        <!-- Cartão 3: Reconciliação WLS -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/card_bg"
+            android:orientation="vertical"
+            android:padding="14dp"
+            android:layout_marginBottom="12dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="RECONCILIAÇÃO SOB RESTRIÇÃO DE GRAVIDADE (1g)"
-                android:textColor="#94A3B8"
+                android:textColor="#8B949E"
                 android:textSize="11sp"
                 android:textStyle="bold"
-                android:letterSpacing="0.06"
-                android:layout_marginBottom="12dp" />
+                android:layout_marginBottom="6dp" />
 
-            <!-- Resíduo Bruto -->
             <TextView
                 android:id="@+id/tvResidualBefore"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Resíduo Bruto (Antes): 0.0000 m/s²"
-                android:textColor="#FBBF24"
+                android:textColor="#D29922"
                 android:textSize="14sp"
-                android:textStyle="bold"
+                android:fontFamily="monospace"
                 android:layout_marginBottom="4dp" />
 
-            <ProgressBar
-                android:id="@+id/pbResidualBefore"
-                style="?android:attr/progressBarStyleHorizontal"
-                android:layout_width="match_parent"
-                android:layout_height="10dp"
-                android:max="100"
-                android:progress="0"
-                android:progressTint="#FBBF24"
-                android:progressBackgroundTint="#334155"
-                android:layout_marginBottom="14dp" />
-
-            <!-- Resíduo Reconciliado -->
             <TextView
                 android:id="@+id/tvResidualAfter"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Resíduo Reconciliado (Depois): 0.000000 m/s²"
-                android:textColor="#34D399"
+                android:textColor="#3FB950"
                 android:textSize="14sp"
                 android:textStyle="bold"
-                android:layout_marginBottom="4dp" />
-
-            <ProgressBar
-                android:id="@+id/pbResidualAfter"
-                style="?android:attr/progressBarStyleHorizontal"
-                android:layout_width="match_parent"
-                android:layout_height="10dp"
-                android:max="100"
-                android:progress="0"
-                android:progressTint="#34D399"
-                android:progressBackgroundTint="#334155" />
+                android:fontFamily="monospace" />
         </LinearLayout>
 
-        <!-- Card 3: Alerta do Detector de Erro Grosseiro -->
+        <!-- Cartão 4: Agente Local & Diagnóstico -->
         <LinearLayout
             android:id="@+id/cardAlert"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="#064E3B"
+            android:background="@drawable/card_bg"
             android:orientation="vertical"
-            android:padding="16dp"
-            android:layout_marginBottom="20dp">
+            android:padding="14dp"
+            android:layout_marginBottom="12dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="DETECTOR DE ERRO GROSSEIRO (LIMIAR 3σ)"
-                android:textColor="#A7F3D0"
+                android:text="AGENTE LOCAL DE DIAGNÓSTICO (3σ + FFT + FALLBACK)"
+                android:textColor="#8B949E"
                 android:textSize="11sp"
                 android:textStyle="bold"
-                android:letterSpacing="0.06"
                 android:layout_marginBottom="4dp" />
 
             <TextView
@@ -178,38 +157,127 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="OPERAÇÃO NOMINAL (1g ESTÁVEL)"
-                android:textColor="#ECFDF5"
+                android:textColor="#3FB950"
                 android:textSize="16sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- Botões de Ação -->
+        <!-- Cartão 5: FFT, Tempo Real, Multi-Nó & Nuvem -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/card_bg"
+            android:orientation="vertical"
+            android:padding="14dp"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="TELEMETRIA AV2 (FFT • LIU &amp; LAYLAND • MULTI-NÓ • NUVEM)"
+                android:textColor="#8B949E"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="6dp" />
+
+            <TextView
+                android:id="@+id/tvSpectralSummary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Pico FFT: 0.00 Hz | Energia: 0.000 | Modelo: AGUARDANDO 64"
+                android:textColor="#58A6FF"
+                android:textSize="12sp"
+                android:fontFamily="monospace"
+                android:layout_marginBottom="4dp" />
+
+            <TextView
+                android:id="@+id/tvRealTimeMetrics"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Ci médio: 0.00 ms | WCET: 0.00 ms | U: 0.0%"
+                android:textColor="#3FB950"
+                android:textSize="12sp"
+                android:fontFamily="monospace"
+                android:layout_marginBottom="4dp" />
+
+            <TextView
+                android:id="@+id/tvMultiNodeStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Multi-Nó HMAC (0 pkts) | CONSENSO: OK | Amdahl(2x): 1.60x"
+                android:textColor="#D29922"
+                android:textSize="12sp"
+                android:fontFamily="monospace"
+                android:layout_marginBottom="4dp" />
+
+            <TextView
+                android:id="@+id/tvCloudSyncStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Nuvem: Aguardando envio"
+                android:textColor="#8B949E"
+                android:textSize="12sp"
+                android:fontFamily="monospace" />
+        </LinearLayout>
+
+        <!-- Botões de Controle -->
         <Button
             android:id="@+id/btnStartService"
             android:layout_width="match_parent"
-            android:layout_height="52dp"
+            android:layout_height="48dp"
             android:text="▶  Iniciar Aquisição Contínua (50 ms)"
-            android:textColor="#0F172A"
+            android:textAllCaps="false"
+            android:textSize="14sp"
             android:textStyle="bold"
+            android:textColor="#0D1117"
             android:backgroundTint="#38BDF8"
-            android:layout_marginBottom="10dp" />
+            android:layout_marginBottom="8dp" />
+
+        <Button
+            android:id="@+id/btnCalibrateBaseline"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="🎯  Calibrar Baseline da Máquina (100 amostras)"
+            android:textAllCaps="false"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#238636"
+            android:layout_marginBottom="8dp" />
 
         <Button
             android:id="@+id/btnInjectFault"
             android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:text="⚡  Injetar Falha Determinística (+6 m/s²)"
-            android:textColor="#0F172A"
+            android:layout_height="48dp"
+            android:text="⚡  Injetar Falha Multi-Nó (+6 m/s²)"
+            android:textAllCaps="false"
+            android:textSize="14sp"
             android:textStyle="bold"
+            android:textColor="#0D1117"
             android:backgroundTint="#F59E0B"
-            android:layout_marginBottom="10dp" />
+            android:layout_marginBottom="8dp" />
+
+        <Button
+            android:id="@+id/btnCloudSyncNow"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="☁  Sincronizar Backup na Nuvem Agora"
+            android:textAllCaps="false"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#1F6FEB"
+            android:layout_marginBottom="8dp" />
 
         <Button
             android:id="@+id/btnStopService"
             android:layout_width="match_parent"
             android:layout_height="48dp"
             android:text="■  Encerrar Aquisição"
-            android:textColor="#F8FAFC"
+            android:textAllCaps="false"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#F0F6FC"
             android:backgroundTint="#334155" />
 
     </LinearLayout>
